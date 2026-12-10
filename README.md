@@ -31,6 +31,8 @@
 
 试机视频展示了额度页、打印状态页和表情页。画面中的 68% 和 18.4k 是固件内置的演示数据。 [观看或下载视频（MP4）](docs/media/keke-demo.mp4)
 
+语音交互演示展示了按键启动录音、刻刻语音回复，以及外壳的侧面。 [观看或下载语音演示（MP4）](docs/media/keke-voice-demo.mp4)
+
 ## 许可与文件来源
 
 - **Dotii 源码**公开在 GitHub。截至 2026-12-10，仓库根目录未找到项目级许可证。 [上游仓库](https://github.com/ZeroOne000011/Dotii-Display)
