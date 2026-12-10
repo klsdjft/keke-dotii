@@ -1,0 +1,93 @@
+<div id="keke-simple-animation">
+  <div class="viz-controls">
+    <button class="btn btn-primary" type="button" data-play>播放：按下 → 松手</button>
+    <span class="text-small text-muted">概念剖面 · 行程放大示意</span>
+  </div>
+  <div class="ka-state" aria-live="polite" data-status>松开：按帽接近触头，没有把开关压下去。</div>
+  <div class="ka-directions text-small"><span>手指这一侧</span><span>壳内 / 主板这一侧</span></div>
+  <svg viewBox="0 50 600 230" role="img" aria-label="一体硬质按钮穿过外壳孔。按下时推动微动开关触头，松手后由开关自身的弹力推回；按钮内侧挡边防止掉出。没有独立弹簧或软胶片。">
+    <title>一颗硬按钮如何按下和弹回</title>
+    <defs><pattern id="ka-section-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2-2M0 8L8 0M6 10L10 6" fill="none" stroke="var(--border)"/></pattern></defs>
+    <g class="ka-shell"><path d="M190 70H265V144H190ZM190 196H265V270H190Z"/><path d="M190 70H265V144H190ZM190 196H265V270H190Z" fill="url(#ka-section-hatch)"/></g>
+    <path d="M190 144H265M190 196H265" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+    <g class="ka-pcb"><rect x="480" y="85" width="12" height="175"/><rect x="492" y="110" width="14" height="18"/><rect x="492" y="218" width="14" height="18"/></g>
+    <rect class="ka-switch" x="414" y="141" width="66" height="58" rx="3"/>
+    <rect class="ka-actuator" data-actuator x="400" y="159" width="14" height="22" rx="2"/>
+    <path class="ka-key" data-key d="M113 125Q105 125 105 133V207Q105 215 113 215H170V190H265V220H285V177H392V163H285V120H265V150H170V125Z"/>
+    <path data-push d="M28 170H88M78 161L88 170 78 179" fill="none" stroke="var(--orange)" stroke-width="3"/>
+    <path data-return d="M370 238H313M323 229L313 238 323 247" fill="none" stroke="var(--blue)" stroke-width="3" visibility="hidden"/>
+    <path data-stop d="M190 119V144M190 196V221" fill="none" stroke="var(--green)" stroke-width="4" visibility="hidden"/>
+  </svg>
+  <div class="ka-labels">
+    <span><i class="ka-key-dot"></i>黄色整块：一颗 PLA 按钮</span>
+    <span><i class="ka-shell-dot"></i>灰色上下：外壳孔壁，负责导向</span>
+    <span><i class="ka-blue-dot"></i>蓝色小头：开关触头，自带回弹</span>
+    <span>按钮内侧的小挡边：防止掉出外壳</span>
+  </div>
+  <div class="text-small text-muted">无独立弹簧，无软胶片；松开后允许少量自由间隙。实际回弹需试装验证。</div>
+  <style>
+    #keke-simple-animation {display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.75);color:var(--foreground);--ka-edge:color-mix(in srgb,var(--foreground) 65%,var(--background));--ka-key:color-mix(in srgb,var(--orange) 43%,var(--background));--ka-wall:color-mix(in srgb,var(--foreground) 13%,var(--background));}
+    #keke-simple-animation .ka-state {font-weight:500;min-height:calc(var(--font-size-base)*3);}
+    #keke-simple-animation .ka-directions {display:flex;justify-content:space-between;gap:calc(var(--font-size-base)*1);}
+    #keke-simple-animation svg {width:100%;height:auto;display:block;}
+    #keke-simple-animation .ka-shell {fill:var(--ka-wall);stroke:var(--ka-edge);stroke-width:1.5;}
+    #keke-simple-animation .ka-pcb {fill:color-mix(in srgb,var(--foreground) 20%,var(--background));stroke:var(--ka-edge);stroke-width:1.5;}
+    #keke-simple-animation .ka-switch {fill:var(--ka-wall);stroke:var(--ka-edge);stroke-width:1.5;}
+    #keke-simple-animation .ka-actuator {fill:color-mix(in srgb,var(--blue) 60%,var(--background));stroke:var(--blue);stroke-width:1.5;}
+    #keke-simple-animation .ka-key {fill:var(--ka-key);stroke:var(--ka-edge);stroke-width:1.5;}
+    #keke-simple-animation .ka-leader {fill:none;stroke:var(--border);stroke-width:1;}
+    #keke-simple-animation .ka-labels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--font-size-base)*.6);}
+    #keke-simple-animation .ka-labels span {display:flex;gap:calc(var(--font-size-base)*.4);align-items:baseline;}
+    #keke-simple-animation .ka-labels i {display:inline-block;flex:0 0 10px;width:10px;height:10px;}
+    #keke-simple-animation .ka-key-dot {background:var(--ka-key);}
+    #keke-simple-animation .ka-shell-dot {background:var(--ka-wall);}
+    #keke-simple-animation .ka-blue-dot {background:var(--blue);}
+    @media(max-width:500px){#keke-simple-animation .ka-labels {grid-template-columns:1fr;}}
+  </style>
+  <script>
+    (()=>{
+      const root=document.getElementById('keke-simple-animation');
+      const play=root.querySelector('[data-play]');
+      const key=root.querySelector('[data-key]');
+      const actuator=root.querySelector('[data-actuator]');
+      const status=root.querySelector('[data-status]');
+      const push=root.querySelector('[data-push]');
+      const ret=root.querySelector('[data-return]');
+      const stop=root.querySelector('[data-stop]');
+      let frame=0;let previousPhase='';
+      const smooth=x=>x*x*(3-2*x);
+      function paint(d,phase){
+        key.setAttribute('transform',`translate(${d.toFixed(3)} 0)`);
+        actuator.setAttribute('x',String(400+Math.max(0,d-8)));
+        push.setAttribute('visibility',phase==='press'||phase==='hold'?'visible':'hidden');
+        ret.setAttribute('visibility',phase==='return'?'visible':'hidden');
+        stop.setAttribute('visibility',phase==='hold'?'visible':'hidden');
+        if(previousPhase!==phase){
+          status.textContent={rest:'松开：按帽接近触头，没有把开关压下去。',press:'手指按入：黄色按钮整块向内滑动，推动蓝色触头。',hold:'按到底：按帽靠住外壳停止，防止继续过压开关。',return:'手指松开：蓝色触头自身弹回，把黄色按钮推回未触发位置。',done:'已松开：按钮退出触发位置；不需要额外打印弹簧。'}[phase];
+          previousPhase=phase;
+        }
+      }
+      paint(8,'rest');
+      play.addEventListener('click',()=>{
+        cancelAnimationFrame(frame);previousPhase='';play.disabled=true;
+        const start=performance.now();
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(reduced){
+          paint(20,'hold');
+          setTimeout(()=>{paint(8,'done');play.disabled=false;play.textContent='再播放一次';},1300);
+          return;
+        }
+        function tick(now){
+          const t=(now-start)/1000;
+          if(t<.5)paint(8,'rest');
+          else if(t<2)paint(8+12*smooth((t-.5)/1.5),'press');
+          else if(t<3.2)paint(20,'hold');
+          else if(t<4.7)paint(20-12*smooth((t-3.2)/1.5),'return');
+          else {paint(8,'done');play.disabled=false;play.textContent='再播放一次';window.openai?.setWidgetState?.({modelContent:{animation:'simple-one-piece-button',played:true},privateContent:null})?.catch(()=>{});return;}
+          frame=requestAnimationFrame(tick);
+        }
+        frame=requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+</div>
