@@ -20,11 +20,22 @@
 
 如果也遇到按键卡住，可以先在壳外确认板载按钮能正常按下和回弹，再做一次松装试配。先试两个侧键和 Type-C 插拔，最后再拧紧螺丝。原作者的装配说明也提醒，装入屏幕前要把原版按帽推到最外侧。 [原版装配资料](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
 
+[V28 外壳（STL，切片用）](hardware/keke-v28-deeper-usb.stl) · [V28 外壳（STEP，建模用）](hardware/keke-v28-deeper-usb.step)
+
+## 真机照片与视频
+
+<img src="docs/media/keke-on-stand.jpg" alt="刻刻装在白色底座上" width="240">
+<img src="docs/media/three-displays.jpg" alt="三台圆屏并排试机" width="470">
+<img src="docs/media/board-and-connectors.jpg" alt="拆开外壳后的主板与接头" width="340">
+<img src="docs/media/battery-fit.jpg" alt="电池与外壳试装" width="340">
+
+试机视频展示了额度页、打印状态页和表情页。画面中的 68% 和 18.4k 是固件内置的演示数据。 [观看或下载视频（MP4）](docs/media/keke-demo.mp4)
+
 ## 许可与文件来源
 
 - **Dotii 源码**公开在 GitHub。截至 2026-12-10，仓库根目录未找到项目级许可证。 [上游仓库](https://github.com/ZeroOne000011/Dotii-Display)
 - **原版外壳**在此前下载时，模型页标注的是 **Standard Digital File License**。请从原页面获取模型，并以页面当前显示的许可为准。 [MakerWorld 原模型](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
-- **本仓库**的 MIT 许可证覆盖自写的额度读取工具和按钮演示。当前公开的是工具、演示和改造记录，原版及改版 CAD、基于上游修改的固件都未随仓库分发。 [MIT 许可证](LICENSE)
+- **本仓库**的 MIT 许可证覆盖自写的额度读取工具、按钮演示和 V28 外壳。V28 从圆筒、底板和弹片等几何重新建模，按实物和原版的安装孔位适配。原版外壳和基于上游修改的固件从各自来源获取许可后再分发。 [MIT 许可证](LICENSE) · [Dotii 原版固件下载](https://github.com/ZeroOne000011/Dotii-Display/releases)
 
 ## 先跑一下额度读取
 
