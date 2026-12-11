@@ -1,63 +1,78 @@
 # 刻刻 Keke
 
-刻刻是一台用圆形 AMOLED 屏显示 Codex 额度的桌面设备。它基于 Dotii 和微雪 ESP32-S3-Touch-AMOLED-1.75 开发板，做了额度倒计时、语音交互和外壳试装。
+刻刻把 **Codex 剩余额度和重置倒计时**放到桌上的圆屏上，抬头就能看。它是我基于 [Dotii 桌面交互屏](https://github.com/ZeroOne000011/Dotii-Display)做的个人改造，用的是[微雪 ESP32-S3-Touch-AMOLED-1.75 开发板](https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.75/)。
 
-## 原项目与致谢
+<img src="docs/media/keke-on-stand.jpg" alt="刻刻装在白色底座上，圆屏显示 Codex 剩余额度" width="240">
 
-感谢 **00001（ZeroOne000011）** 分享 Dotii 桌面交互屏的源码、模型和装配资料。刻刻是从这台圆屏做起的个人改造。这篇记录主要想把外壳和按钮的装配经验留下来，让后来做的人少踩几个坑。 [Dotii 源码](https://github.com/ZeroOne000011/Dotii-Display) · [MakerWorld 原模型及装配资料](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
+- **想打印外壳** → [下载 V28，照着试装](#打印和装配外壳)
+- **只想读 Codex 额度** → [在电脑上运行读取工具](#读取-codex-额度)
+- **想装电脑端或刷机** → [查看固件和连接说明](#固件和连接状态)
+- **想先看看效果** → [看真机照片与视频](#真机照片与视频)
 
-## 为什么改了 28 版
+## 打印和装配外壳
 
-一开始我只是想给扬声器留出空间。真装上去才发现，更折腾的是按钮。Type-C 口凸出一点，圆壳装配时要先斜着塞进按钮的一侧，再压接口那边。按帽和壳体贴得太紧，很容易在这个过程里掰断或顶到板上的微动开关。装上后也碰到过两种情况，有的按键够不到触点，有的按下去就卡住，松手也弹不回来。折腾下来，我前后修了两块屏幕。
+[下载 V28 STL（用于切片）](hardware/keke-v28-deeper-usb.stl) · [下载 V28 STEP（用于修改模型）](hardware/keke-v28-deeper-usb.step)
 
-我们试过分体按钮、加长侧翼、两半前框和旋转卡扣。每版都能解决一两个问题，装回板子后又会冒出新的卡点。到 V28，才把按钮、固定和充电口的配合逐一调过。
+装配时先确认裸板上的两个侧键都能按下并回弹。再把板子放进外壳，试一下两个侧键和 Type-C 插拔，都顺畅后再拧紧螺丝。V28 的螺丝柱按手头的 **M2×15** 螺丝校核过咬合深度。
 
-## 改了哪些地方
+如果你装的是 **Dotii 原版外壳**，原作者提醒要先把按帽推到最外侧，再装屏幕。 [原版模型与装配说明](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
 
-- **按钮**。把分离的按帽和卡扣改成壳体上一体打印的弹片。内侧加宽接触面，两边的上沿修齐，让弹片压到板载微动开关后还有空间回弹。 [按钮按压与回弹演示](docs/button-motion.html)
-- **固定**。螺丝柱曾经在拧螺丝时从底板断开。后来加粗柱根、加筋连到侧壁，再按实物降低柱高。柱子顶住表盘时，即使螺丝能拧上，按钮和 USB 口也可能错位。改版按手头的 M2×15 螺丝校核了咬合深度。
-- **Type-C**。V28 的槽宽是 10.8 mm，朝底座方向比 V27 多开 2 mm，给接头和插拔留空间。
+### V28 改了什么
 
-如果也遇到按键卡住，可以先在壳外确认板载按钮能正常按下和回弹，再做一次松装试配。先试两个侧键和 Type-C 插拔，最后再拧紧螺丝。原作者的装配说明也提醒，装入屏幕前要把原版按帽推到最外侧。 [原版装配资料](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
+| 装配时遇到的问题 | V28 的改法 |
+| --- | --- |
+| 按帽容易在装屏时折断，装好后有时按不到微动开关，或按下去卡住 | 把按帽和卡扣改成随外壳一体打印的弹片，加宽内侧接触面、修齐上沿，并给弹片留出回弹空间。 [看按钮按压演示](docs/button-motion.html) |
+| 螺丝柱会从底板断开，柱子过高还会顶住表盘，让侧键和充电口错位 | 加粗柱根、加筋连到侧壁，再按实物降低柱高。 |
+| Type-C 插头的外壳容易被槽口挡住 | 槽宽为 10.8 mm，朝底座方向比 V27 多开 2 mm。 |
 
-[V28 外壳（STL，切片用）](hardware/keke-v28-deeper-usb.stl) · [V28 外壳（STEP，建模用）](hardware/keke-v28-deeper-usb.step)
+## 读取 Codex 额度
+
+这一步只用电脑。装好 **Python 3** 并登录 **Codex CLI**，然后在终端运行下面的命令，无需安装 Python 第三方库。
+
+~~~sh
+git clone https://github.com/klsdjft/keke-dotii.git
+cd keke-dotii
+python3 tools/read_usage.py
+~~~
+
+脚本输出 JSON，包含各额度窗口的剩余百分比、重置时间，以及接口返回的最近一张可用重置卡的到期时间。时间戳单位是 Unix 秒。接口未提供卡片明细时，到期时间为 `null`。如果脚本找不到 Codex CLI，可以用 `--codex /path/to/codex` 指定路径。
+
+脚本调用 Codex App Server 的 `account/rateLimits/read`，也可以单独给自制仪表盘供数。 [Codex App Server 文档](https://developers.openai.com/codex/app-server)
+
+## 固件和连接状态
+
+这个仓库提供 V28 外壳、按钮演示和电脑上的额度读取工具。装 Dotii 的电脑端管理中心或刷原版固件，请从上游开始。 [Dotii 安装说明](https://github.com/ZeroOne000011/Dotii-Display#readme) · [Dotii 原版固件](https://github.com/ZeroOne000011/Dotii-Display/releases)
+
+刻刻实验固件目前未随仓库发布。原型由电脑读取额度，再通过管理中心把数据发给圆屏。实验固件已在三块板上通过应用写入校验和重启后的 USB 握手。原型机试过 USB 额度显示和一次语音问答。拔掉 USB 后，Wi-Fi 能否持续同步还待实测。
 
 ## 真机照片与视频
 
-<img src="docs/media/keke-on-stand.jpg" alt="刻刻装在白色底座上" width="240">
-<img src="docs/media/three-displays.jpg" alt="三台圆屏并排试机" width="470">
-<img src="docs/media/board-and-connectors.jpg" alt="拆开外壳后的主板与接头" width="340">
-<img src="docs/media/battery-fit.jpg" alt="电池与外壳试装" width="340">
+### 圆屏试机
 
-试机视频展示了额度页、打印状态页和表情页。画面中的 68% 和 18.4k 是固件内置的演示数据。
+视频里能看到额度页、打印状态页和表情页。画面里的 68% 和 18.4k 是固件内置的演示数据。
 
 https://github.com/user-attachments/assets/7bde93cc-f51b-4012-b205-107767af30aa
 
-语音交互演示展示了按键启动录音、刻刻语音回复，以及外壳的侧面。
+### 语音交互
+
+按键开始录音，等刻刻语音回复。视频也拍到了外壳侧面。
 
 https://github.com/user-attachments/assets/2d9dee45-8513-4aff-b4a2-a3ff5bbfeb82
 
-## 许可与文件来源
+<img src="docs/media/three-displays.jpg" alt="三台圆屏并排试机" width="360">
+<img src="docs/media/board-and-connectors.jpg" alt="拆开外壳后的主板与接头" width="240">
+<img src="docs/media/battery-fit.jpg" alt="电池与外壳试装" width="240">
 
-- **Dotii 源码**公开在 GitHub。截至 2026-12-10，仓库根目录未找到项目级许可证。 [上游仓库](https://github.com/ZeroOne000011/Dotii-Display)
-- **原版外壳**在此前下载时，模型页标注的是 **Standard Digital File License**。请从原页面获取模型，并以页面当前显示的许可为准。 [MakerWorld 原模型](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
-- **本仓库**的 MIT 许可证覆盖自写的额度读取工具、按钮演示和 V28 外壳。V28 从圆筒、底板和弹片等几何重新建模，按实物和原版的安装孔位适配。原版外壳和基于上游修改的固件从各自来源获取许可后再分发。 [MIT 许可证](LICENSE) · [Dotii 原版固件下载](https://github.com/ZeroOne000011/Dotii-Display/releases)
+## 为什么改了 28 版
 
-## 先跑一下额度读取
+一开始，我只是想给扬声器留够空间。试装时才发现，最难装的是按钮。Type-C 口略微凸出，板子装进圆壳时要先斜着放入按钮那侧，再压接口那侧。按帽和外壳贴得太紧，装屏时容易掰断按帽，或者顶到板上的微动开关。就算装进去了，按键也可能够不到开关，或按下去弹不回来。我前后修了两块屏幕。
 
-需要 Python 3 和已登录的 Codex CLI。读取工具通过 Codex App Server 的 `account/rateLimits/read` 取数据，无需安装 Python 第三方库。
+我们试过分体按钮、加长侧翼、两半前框和旋转卡扣。每次改掉一两个问题，装回去又会碰到别的问题。到 V28 才把按钮回弹、螺丝柱高度和 Type-C 插拔逐一调过。把试装顺序和尺寸留下来，希望后来做的人少拆几次屏。
 
-```sh
-python3 tools/read_usage.py
-```
+## 致谢与许可
 
-可用 `--codex /path/to/codex` 指定 CLI。输出每个可用额度窗口的剩余百分比和重置时间，以及接口返回的最近一张可用重置卡到期时间。时间戳以 Unix 秒表示，接口未返回卡片明细时到期时间为 `null`。
+感谢 **00001（ZeroOne000011）** 分享 Dotii 的源码、模型和装配资料，刻刻从这个项目做起。 [Dotii 源码](https://github.com/ZeroOne000011/Dotii-Display) · [MakerWorld 原模型与装配资料](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
 
-电脑端运行 Codex 并读取额度，圆屏通过 USB 或 Wi-Fi 从管理中心接收数据。这个仓库的读取工具可以独立运行，给自制仪表盘提供 JSON。正式的电脑端与板端安装请参考 [Dotii 上游](https://github.com/ZeroOne000011/Dotii-Display#readme) 和 [官方 Codex App Server 文档](https://developers.openai.com/codex/app-server)。
-
-硬件规格和主板接口见[微雪硬件文档](https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.75/)。
-
-## 真机进度
-
-- 刻刻实验固件通过了三块板的应用写入校验和重启后的 USB 握手。
-- USB 额度显示和一次语音问答已在原型机上试过。Wi-Fi 拔线后的持续同步仍待实测。
+- **本仓库**的 MIT 许可证覆盖自写的额度读取工具、按钮演示和 V28 外壳。V28 从圆筒、底板和弹片等几何重新建模，按实物和原版的安装孔位适配。 [MIT 许可证](LICENSE)
+- **Dotii 源码**公开在 GitHub。截至 2026-12-10，上游仓库根目录未找到项目级许可证。基于上游修改的固件需取得相应许可后再分发。 [上游仓库](https://github.com/ZeroOne000011/Dotii-Display)
+- **Dotii 原版外壳**此前下载时标注的是 **Standard Digital File License**。请从原页面下载，并以当前页面显示的许可为准。 [MakerWorld 原模型](https://makerworld.com.cn/zh/models/2918764-dotii-zhuo-mian-jiao-hu-ping#profileId-3421401)
