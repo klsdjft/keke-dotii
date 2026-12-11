@@ -29,9 +29,13 @@
 <img src="docs/media/board-and-connectors.jpg" alt="拆开外壳后的主板与接头" width="340">
 <img src="docs/media/battery-fit.jpg" alt="电池与外壳试装" width="340">
 
-试机视频展示了额度页、打印状态页和表情页。画面中的 68% 和 18.4k 是固件内置的演示数据。 [观看或下载视频（MP4）](docs/media/keke-demo.mp4)
+试机视频展示了额度页、打印状态页和表情页。画面中的 68% 和 18.4k 是固件内置的演示数据。
 
-语音交互演示展示了按键启动录音、刻刻语音回复，以及外壳的侧面。 [观看或下载语音演示（MP4）](docs/media/keke-voice-demo.mp4)
+https://github.com/user-attachments/assets/7bde93cc-f51b-4012-b205-107767af30aa
+
+语音交互演示展示了按键启动录音、刻刻语音回复，以及外壳的侧面。
+
+https://github.com/user-attachments/assets/2d9dee45-8513-4aff-b4a2-a3ff5bbfeb82
 
 ## 许可与文件来源
 
